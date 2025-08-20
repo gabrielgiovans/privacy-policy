@@ -7,28 +7,18 @@
   <meta name="color-scheme" content="light dark" />
   <style>
     :root {
-      --bg: #0f0f12;
-      --card: #181a1f;
-      --text: #e7e7ea;
-      --muted: #a8acb4;
-      --accent: #ffc107;
-      --brand: #4b0082;
-      --ok: #23c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 14px;
+      --bg: #0f0f12; --card: #181a1f; --text: #e7e7ea; --muted: #a8acb4;
+      --accent: #ffc107; --brand: #4b0082; --radius: 14px;
     }
     @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #ffffff;
-        --card: #f6f7f9;
-        --text: #1b1f2a;
-        --muted: #525866;
-      }
+      :root { --bg:#fff; --card:#f6f7f9; --text:#1b1f2a; --muted:#525866; }
     }
     html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
     .wrap{max-width:960px;margin:0 auto;padding:32px 20px}
     header{margin-bottom:24px}
+    .topbar{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-bottom:12px}
+    .langbtn{border:1px solid #ffffff22;background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer}
+    .langbtn[aria-current="true"]{outline:2px solid var(--accent)}
     h1{font-size:clamp(1.6rem,2.5vw,2.2rem);margin:0 0 6px 0}
     .subtitle{color:var(--muted);font-size:0.95rem}
     .card{background:var(--card);border:1px solid #ffffff12;border-radius:var(--radius);padding:20px;margin:18px 0;box-shadow:0 10px 30px #0000001a}
@@ -37,149 +27,330 @@
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline}
     ul{padding-left:18px;margin:10px 0}
-    code, .badge{background:#00000022;padding:2px 6px;border-radius:8px}
+    code,.badge{background:#00000022;padding:2px 6px;border-radius:8px}
     .pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:0.85rem;margin:0 6px 6px 0}
-    .pill.accent{background: #ffc10722; color: var(--accent); border:1px solid #ffc10755}
+    .pill.accent{background:#ffc10722;color:var(--accent);border:1px solid #ffc10755}
     .pill.brand{background:#4b008222;color:#b07cff;border:1px solid #4b008255}
     .footer{font-size:0.9rem;color:var(--muted);margin-top:28px}
     .grid{display:grid;gap:14px}
     @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
     .small{font-size:0.95rem;color:var(--muted)}
+    /* hide helper */
+    .hidden{display:none}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>Política de Privacidade</h1>
-      <div class="subtitle">
-        Puzzleverse: Quebra-Cabeça Deslizante • Última atualização: <time datetime="2025-08-20">20 ago 2025</time>
-      </div>
-      <div>
-        <span class="pill brand">Byteria (desenvolvedor)</span>
-        <span class="pill accent">Android (Google Play)</span>
-      </div>
-    </header>
+    <div class="topbar" aria-label="Language selector">
+      <button class="langbtn" data-lang="pt" aria-current="true">Português</button>
+      <button class="langbtn" data-lang="en">English</button>
+    </div>
 
-    <section class="card">
-      <h2>Resumo rápido</h2>
-      <p>Respeitamos sua privacidade. O <strong>Puzzleverse</strong> não exige criação de conta e não coleta
-      dados pessoais sensíveis. O jogo guarda <em>apenas</em> informações de progresso e preferências
-      <strong>no seu próprio dispositivo</strong> (por exemplo: nível atual, estatísticas de tempo/movimentos,
-      flags de onboarding e avaliação).</p>
-      <p>Capturas de tela para compartilhamento são geradas <strong>somente por sua ação</strong> e
-      compartilhadas via mecanismos nativos do sistema, com o app anexando a imagem que você solicitou.</p>
-    </section>
-
-    <section class="card">
-      <h2>Escopo desta política</h2>
-      <p>Esta política descreve como o aplicativo <strong>Puzzleverse: Quebra-Cabeça Deslizante</strong>
-      (incluindo variações/“flavors”, como <em>Gatos</em>, <em>Cachorros</em> etc.) trata dados no seu dispositivo Android distribuído pela
-      Byteria sob os pacotes:</p>
-      <ul>
-        <li><code>br.com.byteria.puzzleverse.cats</code>, etc.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Dados que processamos</h2>
-      <div class="grid">
-        <div>
-          <h3>Armazenados localmente (no seu aparelho)</h3>
-          <ul>
-            <li><strong>Progresso e nível atual</strong> (ex.: tamanho do grid escolhido).</li>
-            <li><strong>Estatísticas</strong> (tempo e movimentos; médias por nível; recordes).</li>
-            <li><strong>Preferências do app</strong> (ex.: se o onboarding já foi visto; se o pedido de avaliação já foi exibido; idioma).</li>
-            <li><strong>Estado de jogo em andamento</strong> (tabuleiro, cronômetro, etc.).</li>
-          </ul>
-          <p class="small">Tecnicamente, usamos armazenamento local como <code>SharedPreferences</code> do Android.</p>
+    <!-- PT-BR -->
+    <div id="pt">
+      <header>
+        <h1>Política de Privacidade</h1>
+        <div class="subtitle">
+          Puzzleverse: Quebra-Cabeça Deslizante • Última atualização:
+          <time datetime="2025-08-20">20 ago 2025</time>
         </div>
         <div>
-          <h3>Gerados por ação do usuário</h3>
-          <ul>
-            <li><strong>Captura de tela de vitória</strong>: criada somente quando você toca no botão “Compartilhar vitória”.</li>
-            <li><strong>Compartilhamento</strong>: a imagem é enviada via planilha nativa do sistema (WhatsApp, e-mail, etc.), fora do nosso controle.</li>
-          </ul>
-          <p class="small">A captura ocorre ~2s após o início da animação de fogos, mostrando apenas a tela principal (sem o modal).</p>
+          <span class="pill brand">Byteria (desenvolvedor)</span>
+          <span class="pill accent">Android (Google Play)</span>
         </div>
-      </div>
-      <h3>Dados que <u>não</u> coletamos</h3>
-      <ul>
-        <li>Nenhum dado de geolocalização, microfone, contatos, câmera. (exceto a captura de tela gerada por você).</li>
-        <li>Nenhuma identificação pessoal (nome, e-mail, CPF, telefone).</li>
-        <li>Nenhum dado de navegação fora do app.</li>
-      </ul>
-    </section>
+      </header>
 
-    <section class="card">
-      <h2>Serviços de terceiros</h2>
-      <p>O app pode interagir com serviços do próprio sistema ou lojas, como:</p>
-      <ul>
-        <li><strong>Google Play</strong> (ex.: solicitação de avaliação com <em>in-app review</em>).</li>
-        <li><strong>Planilha de compartilhamento do sistema</strong> (Android) para você enviar a captura.</li>
-      </ul>
-      <p>Não integramos, por padrão, bibliotecas de <em>analytics</em> ou anúncios. Se no futuro adicionarmos
-      serviços que tratem dados (ex.: Google Analytics for Firebase), <strong>atualizaremos esta política</strong>.</p>
-    </section>
+      <section class="card">
+        <h2>Resumo rápido</h2>
+        <p>Respeitamos sua privacidade. O <strong>Puzzleverse</strong> não exige criação de conta e não coleta
+        dados pessoais sensíveis. O jogo guarda <em>apenas</em> informações de progresso e preferências
+        <strong>no seu próprio dispositivo</strong> (por exemplo: nível atual, estatísticas de tempo/movimentos,
+        flags de onboarding e avaliação).</p>
+        <p>Capturas de tela para compartilhamento são geradas <strong>somente por sua ação</strong> e
+        compartilhadas via mecanismos nativos do sistema, com o app anexando a imagem que você solicitou.</p>
+      </section>
 
-    <section class="card">
-      <h2>Base legal e finalidade</h2>
-      <ul>
-        <li><strong>Execução do aplicativo</strong>: salvar progresso/estatísticas no dispositivo para o jogo funcionar como esperado.</li>
-        <li><strong>Interesse legítimo do usuário</strong>: permitir que você compartilhe uma captura de tela quando desejar.</li>
-      </ul>
-    </section>
+      <section class="card">
+        <h2>Escopo desta política</h2>
+        <p>Esta política descreve como o aplicativo <strong>Puzzleverse: Quebra-Cabeça Deslizante</strong>
+        (incluindo variações/“flavors”, como <em>Gatos</em>, <em>Cachorros</em> etc.) trata dados no seu dispositivo Android distribuído pela
+        Byteria sob os pacotes:</p>
+        <ul>
+          <li><code>br.com.byteria.puzzleverse.cats</code>, etc.</li>
+        </ul>
+      </section>
 
-    <section class="card">
-      <h2>Retenção e exclusão</h2>
-      <ul>
-        <li><strong>Dados locais</strong> permanecem no seu dispositivo até você apagá-los.</li>
-        <li>Você pode excluir:
-          <ul>
-            <li>Em <em>Configurações do Android → Apps → Puzzleverse → Armazenamento → Limpar dados</em>.</li>
-            <li>Desinstalando o app.</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
+      <section class="card">
+        <h2>Dados que processamos</h2>
+        <div class="grid">
+          <div>
+            <h3>Armazenados localmente (no seu aparelho)</h3>
+            <ul>
+              <li><strong>Progresso e nível atual</strong> (ex.: tamanho do grid escolhido).</li>
+              <li><strong>Estatísticas</strong> (tempo e movimentos; médias por nível; recordes).</li>
+              <li><strong>Preferências do app</strong> (ex.: se o onboarding já foi visto; se o pedido de avaliação já foi exibido; idioma).</li>
+              <li><strong>Estado de jogo em andamento</strong> (tabuleiro, cronômetro, etc.).</li>
+            </ul>
+            <p class="small">Tecnicamente, usamos armazenamento local como <code>SharedPreferences</code> do Android.</p>
+          </div>
+          <div>
+            <h3>Gerados por ação do usuário</h3>
+            <ul>
+              <li><strong>Captura de tela de vitória</strong>: criada somente quando você toca no botão “Compartilhar vitória”.</li>
+              <li><strong>Compartilhamento</strong>: a imagem é enviada via planilha nativa do sistema (WhatsApp, e-mail, etc.), fora do nosso controle.</li>
+            </ul>
+            <p class="small">A captura ocorre ~2s após o início da animação de fogos, mostrando apenas a tela principal (sem o modal).</p>
+          </div>
+        </div>
+        <h3>Dados que <u>não</u> coletamos</h3>
+        <ul>
+          <li>Nenhum dado de geolocalização, microfone, contatos, câmera. (exceto a captura de tela gerada por você).</li>
+          <li>Nenhuma identificação pessoal (nome, e-mail, CPF, telefone).</li>
+          <li>Nenhum dado de navegação fora do app.</li>
+        </ul>
+      </section>
 
-    <section class="card">
-      <h2>Segurança</h2>
-      <p>Os dados ficam no armazenamento interno do app. Apesar de adotarmos boas práticas, nenhum método é
-      100% seguro. Proteja seu dispositivo com senha/biometria e mantenha o sistema atualizado.</p>
-    </section>
+      <section class="card">
+        <h2>Serviços de terceiros</h2>
+        <p>O app pode interagir com serviços do próprio sistema ou lojas, como:</p>
+        <ul>
+          <li><strong>Google Play</strong> (ex.: solicitação de avaliação com <em>in-app review</em>).</li>
+          <li><strong>Planilha de compartilhamento do sistema</strong> (Android) para você enviar a captura.</li>
+        </ul>
+        <p>Não integramos, por padrão, bibliotecas de <em>analytics</em> ou anúncios. Se no futuro adicionarmos
+        serviços que tratem dados (ex.: Google Analytics for Firebase), <strong>atualizaremos esta política</strong>.</p>
+      </section>
 
-    <section class="card">
-      <h2>Direitos do usuário</h2>
-      <p>Como os dados ficam localmente no seu aparelho, você tem controle direto para
-      acessar, apagar e redefinir preferências/estatísticas. Se tiver dúvidas, entre em contato.</p>
-    </section>
+      <section class="card">
+        <h2>Base legal e finalidade</h2>
+        <ul>
+          <li><strong>Execução do aplicativo</strong>: salvar progresso/estatísticas no dispositivo para o jogo funcionar como esperado.</li>
+          <li><strong>Interesse legítimo do usuário</strong>: permitir que você compartilhe uma captura de tela quando desejar.</li>
+        </ul>
+      </section>
 
-    <section class="card">
-      <h2>Crianças e adolescentes</h2>
-      <p>O aplicativo é um jogo casual e não solicita dados pessoais. Pais ou responsáveis que desejarem
-      apagar dados podem fazê-lo pelos métodos descritos em “Retenção e exclusão”.</p>
-    </section>
+      <section class="card">
+        <h2>Retenção e exclusão</h2>
+        <ul>
+          <li><strong>Dados locais</strong> permanecem no seu dispositivo até você apagá-los.</li>
+          <li>Você pode excluir:
+            <ul>
+              <li>Em <em>Configurações do Android → Apps → Puzzleverse → Armazenamento → Limpar dados</em>.</li>
+              <li>Desinstalando o app.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
 
-    <section class="card">
-      <h2>Alterações desta política</h2>
-      <p>Podemos atualizar esta política para refletir mudanças no app ou requisitos legais. A data de
-      “Última atualização” no topo será ajustada quando isso ocorrer.</p>
-    </section>
+      <section class="card">
+        <h2>Segurança</h2>
+        <p>Os dados ficam no armazenamento interno do app. Apesar de adotarmos boas práticas, nenhum método é
+        100% seguro. Proteja seu dispositivo com senha/biometria e mantenha o sistema atualizado.</p>
+      </section>
 
-    <section class="card">
-      <h2>Contato</h2>
-      <p>Desenvolvedor: <strong>Byteria</strong><br/>
-         E-mail de suporte: <a href="mailto:byteria">byteria.software@gmail.com</a></p>
-      <h3>Links úteis</h3>
-      <ul>
-        <li>Play Store (Gatos): <a href="https://play.google.com/store/apps/details?id=br.com.byteria.puzzleverse.cats" target="_blank" rel="noopener">Abrir Gatos</a></li>
-             
-    <p class="footer">
-      © <span id="year"></span> Byteria. Todos os direitos reservados.
-    </p>
+      <section class="card">
+        <h2>Direitos do usuário</h2>
+        <p>Como os dados ficam localmente no seu aparelho, você tem controle direto para
+        acessar, apagar e redefinir preferências/estatísticas. Se tiver dúvidas, entre em contato.</p>
+      </section>
+
+      <section class="card">
+        <h2>Crianças e adolescentes</h2>
+        <p>O aplicativo é um jogo casual e não solicita dados pessoais. Pais ou responsáveis que desejarem
+        apagar dados podem fazê-lo pelos métodos descritos em “Retenção e exclusão”.</p>
+      </section>
+
+      <section class="card">
+        <h2>Alterações desta política</h2>
+        <p>Podemos atualizar esta política para refletir mudanças no app ou requisitos legais. A data de
+        “Última atualização” no topo será ajustada quando isso ocorrer.</p>
+      </section>
+
+      <section class="card">
+        <h2>Contato</h2>
+        <p>Desenvolvedor: <strong>Byteria</strong><br/>
+           E-mail de suporte: <a href="mailto:byteria.software@gmail.com">byteria.software@gmail.com</a></p>
+        <h3>Links úteis</h3>
+        <ul>
+          <li>Play Store (Gatos): <a href="https://play.google.com/store/apps/details?id=br.com.byteria.puzzleverse.cats" target="_blank" rel="noopener">Abrir</a></li>
+        </ul>
+      </section>
+
+      <p class="footer">© <span id="year"></span> Byteria. Todos os direitos reservados.</p>
+    </div>
+
+    <!-- EN-US -->
+    <div id="en" class="hidden">
+      <header>
+        <h1>Privacy Policy</h1>
+        <div class="subtitle">
+          Puzzleverse: Sliding Puzzle • Last updated:
+          <time datetime="2025-08-20">Aug 20, 2025</time>
+        </div>
+        <div>
+          <span class="pill brand">Byteria (developer)</span>
+          <span class="pill accent">Android (Google Play)</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Quick summary</h2>
+        <p>We respect your privacy. <strong>Puzzleverse</strong> does not require an account and does not collect
+        sensitive personal data. The game stores <em>only</em> progress and preferences
+        <strong>on your device</strong> (e.g., current level, time/move stats, onboarding and rating flags).</p>
+        <p>Screenshots for sharing are generated <strong>only when you choose to</strong> and are shared using the
+        system’s native share sheet, with the app attaching the image you requested.</p>
+      </section>
+
+      <section class="card">
+        <h2>Scope of this policy</h2>
+        <p>This policy describes how <strong>Puzzleverse: Sliding Puzzle</strong>
+        (including “flavors” such as <em>Cats</em>, <em>Dogs</em>, etc.) handles data on your Android device,
+        distributed by Byteria under packages such as:</p>
+        <ul>
+          <li><code>br.com.byteria.puzzleverse.cats</code>, etc.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Data we process</h2>
+        <div class="grid">
+          <div>
+            <h3>Stored locally (on your device)</h3>
+            <ul>
+              <li><strong>Progress and current level</strong> (e.g., selected grid size).</li>
+              <li><strong>Statistics</strong> (time and moves; per-level averages; records).</li>
+              <li><strong>App preferences</strong> (e.g., whether onboarding was seen; whether the rating prompt was shown; language).</li>
+              <li><strong>Ongoing game state</strong> (board, timer, etc.).</li>
+            </ul>
+            <p class="small">Technically, we use local storage such as Android’s <code>SharedPreferences</code>.</p>
+          </div>
+          <div>
+            <h3>Generated by user action</h3>
+            <ul>
+              <li><strong>Victory screenshot</strong>: created only when you tap “Share victory”.</li>
+              <li><strong>Sharing</strong>: the image is sent via the OS share sheet (WhatsApp, email, etc.), outside our control.</li>
+            </ul>
+            <p class="small">The capture occurs ~2s after the fireworks animation starts, showing only the main screen (no modal).</p>
+          </div>
+        </div>
+        <h3>Data we do <u>not</u> collect</h3>
+        <ul>
+          <li>No geolocation, microphone, contacts, camera data (except the screenshot you choose to create).</li>
+          <li>No personally identifiable information (name, email, national ID, phone).</li>
+          <li>No browsing data outside the app.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Third-party services</h2>
+        <p>The app may interact with platform services such as:</p>
+        <ul>
+          <li><strong>Google Play</strong> (e.g., in-app review prompt).</li>
+          <li><strong>Android share sheet</strong> to send the screenshot.</li>
+        </ul>
+        <p>We do not integrate analytics or ads by default. If we later add data-processing services
+        (e.g., Google Analytics for Firebase), <strong>we will update this policy</strong>.</p>
+      </section>
+
+      <section class="card">
+        <h2>Legal basis and purpose</h2>
+        <ul>
+          <li><strong>App operation</strong>: store progress/stats on device so the game works as expected.</li>
+          <li><strong>Legitimate user interest</strong>: allow you to share a screenshot when you want.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Retention and deletion</h2>
+        <ul>
+          <li><strong>Local data</strong> remains on your device until you delete it.</li>
+          <li>You can delete it:
+            <ul>
+              <li>In <em>Android Settings → Apps → Puzzleverse → Storage → Clear data</em>.</li>
+              <li>By uninstalling the app.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Security</h2>
+        <p>Data stays within the app’s internal storage. While we follow good practices, no method is
+        100% secure. Protect your device with a password/biometrics and keep the OS up to date.</p>
+      </section>
+
+      <section class="card">
+        <h2>User rights</h2>
+        <p>Because data is stored locally on your device, you have direct control to access, erase, and reset
+        preferences/statistics. If you have questions, contact us.</p>
+      </section>
+
+      <section class="card">
+        <h2>Children and teens</h2>
+        <p>This is a casual game and does not request personal data. Parents/guardians who wish to delete data
+        can follow the methods described under “Retention and deletion”.</p>
+      </section>
+
+      <section class="card">
+        <h2>Changes to this policy</h2>
+        <p>We may update this policy to reflect app or legal changes. The “Last updated” date at the top
+        will be adjusted accordingly.</p>
+      </section>
+
+      <section class="card">
+        <h2>Contact</h2>
+        <p>Developer: <strong>Byteria</strong><br/>
+           Support email: <a href="mailto:byteria.software@gmail.com">byteria.software@gmail.com</a></p>
+        <h3>Useful links</h3>
+        <ul>
+          <li>Play Store (Cats): <a href="https://play.google.com/store/apps/details?id=br.com.byteria.puzzleverse.cats" target="_blank" rel="noopener">Open</a></li>
+        </ul>
+      </section>
+
+      <p class="footer">© <span id="year_en"></span> Byteria. All rights reserved.</p>
+    </div>
   </div>
+
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Helpers
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => [...document.querySelectorAll(q)];
+    const setLangAttrAndTitle = (lang) => {
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en-US';
+      document.title = lang === 'pt'
+        ? 'Política de Privacidade — Puzzleverse: Quebra-Cabeça Deslizante'
+        : 'Privacy Policy — Puzzleverse: Sliding Puzzle';
+    };
+
+    // Year stamps
+    $('#year').textContent = new Date().getFullYear();
+    $('#year_en').textContent = new Date().getFullYear();
+
+    // Detect language: URL > localStorage > navigator
+    const params = new URLSearchParams(location.search);
+    const urlLang = params.get('lang');
+    const storedLang = localStorage.getItem('pv_lang');
+    const browserLang = (navigator.language || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    const lang = (urlLang || storedLang || browserLang).toLowerCase() === 'pt' ? 'pt' : 'en';
+
+    const showLang = (l) => {
+      $('#pt').classList.toggle('hidden', l !== 'pt');
+      $('#en').classList.toggle('hidden', l !== 'en');
+      $$('.langbtn').forEach(b => b.setAttribute('aria-current', b.dataset.lang === l ? 'true' : 'false'));
+      setLangAttrAndTitle(l);
+      // keep ?lang=... in URL without reloading (nice for copy/paste)
+      const u = new URL(location.href);
+      u.searchParams.set('lang', l);
+      history.replaceState({}, '', u.toString());
+      localStorage.setItem('pv_lang', l);
+    };
+
+    $$('.langbtn').forEach(btn => {
+      btn.addEventListener('click', () => showLang(btn.dataset.lang));
+    });
+
+    showLang(lang);
   </script>
 </body>
 </html>
